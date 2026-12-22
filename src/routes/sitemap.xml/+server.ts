@@ -3,21 +3,27 @@ import { WebsiteBaseUrl } from "$lib/config";
 import { comparisonLinks } from "$lib/data/comparison-links";
 import { pages } from "$lib/releases";
 
-const routes = [
+const routes: (string | [route: string, lastmod: string])[] = [
   "/",
   "/cost/",
   "/privacy/",
   "/compare/",
   ...comparisonLinks.map(({ slug }) => `/compare/${slug}/`),
-  "/releases/",
-  ...pages.map(({ version }) => `/releases/${version}/`),
+  ["/releases/", pages[0].date],
+  ...pages.map(({ version, date }): [string, string] => [
+    `/releases/${version}/`,
+    date,
+  ]),
 ];
 
 export const prerender = true;
 
 export const GET: RequestHandler = () => {
   const urls = routes
-    .map((route) => `<url><loc>${WebsiteBaseUrl}${route}</loc></url>`)
+    .map((entry) => {
+      const [route, lastmod] = typeof entry === "string" ? [entry] : entry;
+      return `<url><loc>${WebsiteBaseUrl}${route}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+    })
     .join("");
 
   return new Response(

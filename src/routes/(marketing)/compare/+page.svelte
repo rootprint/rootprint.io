@@ -3,7 +3,7 @@
   import { comparisons } from "$lib/data/compare";
   import { comparisonLinks } from "$lib/data/comparison-links";
 
-  const title = `Compare ${WebsiteName}`;
+  const title = "Rootprint vs Datadog, Elastic, Loki and HyperDX";
   const description =
     "How Rootprint compares with Datadog, Elastic, Grafana Loki, and HyperDX for log search, tracing, storage, and cost.";
   const canonical = `${WebsiteBaseUrl}/compare/`;
@@ -28,7 +28,7 @@
 
 <div class="wrap">
   <header class="intro">
-    <h1>{title}</h1>
+    <h1>Compare {WebsiteName}</h1>
     <p class="muted">{description}</p>
   </header>
 

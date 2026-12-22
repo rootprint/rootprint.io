@@ -1,29 +1,37 @@
 <script lang="ts">
   import { ScopeLine, WebsiteBaseUrl, WebsiteName } from "$lib/config";
+  import { breadcrumbs, jsonLdScript } from "$lib/jsonld";
   import { demoUrl, docsUrl } from "$lib/links";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
   const comparison = $derived(data.comparison);
-  const title = $derived(`Rootprint vs ${comparison.navLabel}`);
+  const heading = $derived(`Rootprint vs ${comparison.navLabel}`);
   const canonical = $derived(`${WebsiteBaseUrl}/compare/${comparison.slug}/`);
   const socialImage = `${WebsiteBaseUrl}/images/og-card.png`;
 </script>
 
 <svelte:head>
-  <title>{title}</title>
-  <meta name="description" content={comparison.description} />
+  <title>{comparison.title}</title>
+  <meta name="description" content={comparison.metaDescription} />
   <link rel="canonical" href={canonical} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={comparison.description} />
+  <meta property="og:title" content={comparison.title} />
+  <meta property="og:description" content={comparison.metaDescription} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={socialImage} />
   <meta property="og:site_name" content={WebsiteName} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={comparison.description} />
+  <meta name="twitter:title" content={comparison.title} />
+  <meta name="twitter:description" content={comparison.metaDescription} />
   <meta name="twitter:image" content={socialImage} />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html jsonLdScript(
+    breadcrumbs(
+      ["Compare", "/compare/"],
+      [heading, `/compare/${comparison.slug}/`],
+    ),
+  )}
 </svelte:head>
 
 <div class="wrap">
@@ -62,7 +70,7 @@
   <!-- Explicit roles: Safari drops table semantics once rows switch to grid on mobile. -->
   <!-- svelte-ignore a11y_no_redundant_roles -->
   <table role="table">
-    <caption class="sr-only">{title}: features and hosting</caption>
+    <caption class="sr-only">{heading}: features and hosting</caption>
     <thead role="rowgroup">
       <tr role="row">
         <th role="columnheader" scope="col">Feature</th>
@@ -89,6 +97,12 @@
     <section>
       <h2>When {comparison.navLabel} fits</h2>
       <p class="muted">{comparison.useCompetitor}</p>
+      {#if comparison.source}
+        <p class="muted source">
+          Source: <a href={comparison.source.url}>{comparison.source.label}</a>,
+          checked {comparison.source.checked}
+        </p>
+      {/if}
     </section>
   </div>
 
@@ -214,6 +228,14 @@
 
   .notes p {
     margin-top: 12px;
+  }
+
+  .notes .source {
+    font-size: 12px;
+  }
+
+  .source a {
+    text-decoration: underline;
   }
 
   .summary {

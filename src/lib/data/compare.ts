@@ -12,17 +12,24 @@ export const rootprintFeatures = {
 };
 
 interface Comparison {
+  title: string;
+  metaDescription: string;
+  /** Page intro and /compare/ card. */
   description: string;
   summary: string;
   features: Record<keyof typeof rootprintFeatures, string>;
   useRootprint: string;
   useCompetitor: string;
+  source?: { label: string; url: string; checked: string };
 }
 
 type ComparisonSlug = (typeof comparisonLinks)[number]["slug"];
 
 export const comparisons: Record<ComparisonSlug, Comparison> = {
   datadog: {
+    title: "Rootprint vs Datadog: Self-Hosted Alternative for Logs",
+    metaDescription:
+      "Rootprint is Apache-2.0 software you run yourself for log search and tracing, with no per-GB or per-host charge. Compare features, storage and cost.",
     description:
       "With Rootprint, you run log search and tracing on your own infrastructure. Datadog hosts these services for you and includes tools for monitoring, alerting, and incident response.",
     summary:
@@ -43,6 +50,9 @@ export const comparisons: Record<ComparisonSlug, Comparison> = {
       "Datadog is a better fit if you want a hosted service or depend on its alerting, RUM, synthetics, and incident workflows. Rootprint covers log search, tracing, and service health; it does not replace the full Datadog suite.",
   },
   elastic: {
+    title: "Rootprint vs Elastic for Log and Trace Search",
+    metaDescription:
+      "Compare Rootprint and Elastic for logs and traces: Quickwit indexes on object storage or an Elasticsearch cluster, hosting, cost and when each fits.",
     description:
       "Rootprint uses Quickwit to search logs and traces stored in your object store. Elastic combines Elasticsearch, Kibana, and ingestion tools, with options to self-host or use Elastic Cloud.",
     summary:
@@ -63,6 +73,9 @@ export const comparisons: Record<ComparisonSlug, Comparison> = {
       "Stay with Elastic if you depend on Kibana dashboards, Elasticsearch queries, or search beyond logs and traces. Rootprint uses Quickwit's query syntax; existing Elasticsearch queries and integrations will need work to migrate.",
   },
   loki: {
+    title: "Rootprint vs Grafana Loki: Full-Text Log Search",
+    metaDescription:
+      "Rootprint indexes log text and fields; Loki indexes stream labels. Compare search, traces, storage and operations, and see when each one fits.",
     description:
       "Rootprint indexes log text and fields with Quickwit. Loki indexes stream labels and searches log contents within the selected streams. Both support object storage and self-hosting.",
     summary:
@@ -82,6 +95,9 @@ export const comparisons: Record<ComparisonSlug, Comparison> = {
       "Stay with Loki if your team uses LogQL and Grafana dashboards, especially if most searches start with a known service or stream. With Tempo for traces and a metrics backend, you can investigate these signals through Grafana.",
   },
   hyperdx: {
+    title: "Rootprint vs HyperDX (ClickStack): Logs and Traces",
+    metaDescription:
+      "Quickwit indexes on object storage or ClickHouse tables: compare Rootprint and HyperDX on search, operations, cost and when each one fits.",
     description:
       "Rootprint searches logs and traces stored in your object store with Quickwit. HyperDX is the interface of ClickStack, which stores logs, traces, metrics, and session replays in ClickHouse. Both can be self-hosted.",
     summary:

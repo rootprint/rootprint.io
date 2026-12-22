@@ -36,3 +36,6 @@ pnpm-debug.log*
 
 # Superpowers brainstorm cache
 .superpowers
+
+# SEO audit output
+/rootprint.io-audit

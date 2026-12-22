@@ -1,44 +1,58 @@
 <script lang="ts">
   import { WebsiteBaseUrl, WebsiteDescription, WebsiteName } from "$lib/config";
-  import { githubUrl } from "$lib/links";
+  import { jsonLdScript } from "$lib/jsonld";
+  import { docsUrl, githubUrl } from "$lib/links";
   import Hero from "$lib/components/home/Hero.svelte";
   import WhatIs from "$lib/components/home/WhatIs.svelte";
   import Architecture from "$lib/components/home/Architecture.svelte";
   import Faq from "$lib/components/home/Faq.svelte";
   import Cta from "$lib/components/home/Cta.svelte";
+  import type { PageData } from "./$types";
+
+  let { data }: { data: PageData } = $props();
 
   const pageTitle = `${WebsiteName} — Self-Hosted Log and Trace Search on S3`;
-  const ldJson = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: WebsiteName,
-      url: WebsiteBaseUrl,
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: WebsiteName,
-      url: WebsiteBaseUrl,
-      logo: `${WebsiteBaseUrl}/logo.png`,
-      sameAs: [githubUrl],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: WebsiteName,
-      description: WebsiteDescription,
-      url: WebsiteBaseUrl,
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Linux, Docker",
-      license: "https://www.apache.org/licenses/LICENSE-2.0",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
-  ];
-  const jsonldScript = `<script type="application/ld+json">${
-    JSON.stringify(ldJson) + "<"
-  }/script>`;
+  const homeUrl = `${WebsiteBaseUrl}/`;
+  const organization = { "@id": `${homeUrl}#organization` };
   const socialImageUrl = `${WebsiteBaseUrl}/images/og-card.png`;
+  const jsonLd = $derived({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        ...organization,
+        name: WebsiteName,
+        url: homeUrl,
+        logo: `${WebsiteBaseUrl}/logo.png`,
+        sameAs: ["https://github.com/rootprint", githubUrl],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${homeUrl}#website`,
+        name: WebsiteName,
+        url: homeUrl,
+        publisher: organization,
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${homeUrl}#software`,
+        name: WebsiteName,
+        description: WebsiteDescription,
+        url: homeUrl,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Linux, Docker",
+        softwareVersion: data.version,
+        releaseNotes: `${homeUrl}releases/${data.version}/`,
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        screenshot: `${WebsiteBaseUrl}/images/hero-screenshot.webp`,
+        image: socialImageUrl,
+        softwareHelp: { "@type": "CreativeWork", url: docsUrl },
+        publisher: organization,
+      },
+    ],
+  });
 </script>
 
 <svelte:head>
@@ -66,7 +80,7 @@
     content="Rootprint: Keep every log. Find any line."
   />
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-  {@html jsonldScript}
+  {@html jsonLdScript(jsonLd)}
 </svelte:head>
 
 <Hero />

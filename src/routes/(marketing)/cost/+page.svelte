@@ -9,8 +9,9 @@
     formatVolume,
     type CostInput,
   } from "$lib/cost";
+  import { docsUrl } from "$lib/links";
 
-  const title = `${WebsiteName} S3 cost calculator`;
+  const title = `S3 Log Storage Cost Calculator | ${WebsiteName}`;
   const description =
     "Estimate the monthly AWS S3 bill for running Rootprint: storage for your retention, PUT requests from ingest, and GET requests from search.";
   const canonical = `${WebsiteBaseUrl}/cost/`;
@@ -123,7 +124,7 @@
 
 <div class="wrap">
   <header class="intro">
-    <h1>{title}</h1>
+    <h1>{WebsiteName} S3 cost calculator</h1>
     <p class="muted">{description}</p>
   </header>
 
@@ -225,6 +226,18 @@
           </tr>
         </tbody>
       </table>
+
+      <div class="actions">
+        <a
+          href="{docsUrl}/quickstart"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-lift">Get started</a
+        >
+        <a href="/compare/datadog/" class="btn btn-ghost"
+          >Compare with Datadog</a
+        >
+      </div>
     </div>
   </div>
 
@@ -512,6 +525,13 @@
   .num {
     text-align: right;
     white-space: nowrap;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
   }
 
   /* Out of flow, so the button doesn't widen the Quantity column. */

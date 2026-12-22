@@ -53,7 +53,8 @@ export const whatIs: { title: string; body: string }[] = [
   },
 ];
 
-/** Hero screenshot tabs. All images are 2160x1350 so switching never shifts layout. */
+/** Hero screenshot tabs. All images are 2160x1350 so switching never shifts layout.
+ *  Each needs -750, -1200, and -1600 (px wide) copies next to it for srcset. */
 export const shots: { label: string; src: string; alt: string }[] = [
   {
     label: "logs",
@@ -72,10 +73,16 @@ export const shots: { label: string; src: string; alt: string }[] = [
   },
 ];
 
+export const shotSrcset = (src: string) =>
+  [750, 1200, 1600]
+    .map((w) => `${src.replace(".webp", `-${w}.webp`)} ${w}w`)
+    .concat(`${src} 2160w`)
+    .join(", ");
+
 export const faq: { q: string; a: string }[] = [
   {
     q: "What is Rootprint?",
-    a: "Open-source log and trace search that runs on your own object storage. Built on Quickwit, it indexes the full text of every log, so you can find any line without designing labels first. Indexes live in your S3, GCS, R2, MinIO, or Azure Blob bucket, so a year of retention costs a year of storage. Send data over OpenTelemetry, open a trace from any log, and see request rate, errors, and p95 latency for every service.",
+    a: "Open-source log and trace search that runs on your own object storage. Built on Quickwit, it indexes every word of every log, so you can paste an error message and find every line that contains it, across all your services. Indexes live in your S3, GCS, R2, MinIO, or Azure Blob bucket, so a year of retention costs a year of storage. Send logs and traces over OpenTelemetry, follow a request from a log line to its trace, and see which services are slow or failing.",
   },
   {
     q: "Does Rootprint handle traces?",
@@ -83,7 +90,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "How do I self-host it?",
-    a: `Docker Compose brings up three containers next to an S3-compatible bucket: Rootprint, Quickwit, and Postgres. The <a href="${docsUrl}/quickstart">quickstart</a> takes about five minutes.`,
+    a: `Docker Compose brings up three containers: Rootprint, Quickwit, and Postgres. The <a href="${docsUrl}/quickstart">quickstart</a> takes about five minutes and stores logs on local disk until you <a href="${docsUrl}/install/docker-compose#use-s3-for-storage">set your bucket</a>.`,
   },
   {
     q: "What does it cost?",

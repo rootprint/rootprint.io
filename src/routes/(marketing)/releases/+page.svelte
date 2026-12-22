@@ -12,9 +12,6 @@
   const perPage = 10;
   const pageCount = Math.ceil(releases.length / perPage);
   let pageIndex = $state(0);
-  const shown = $derived(
-    releases.slice(pageIndex * perPage, (pageIndex + 1) * perPage),
-  );
 
   // Back from a release page lands on the page it was opened from.
   export const snapshot: Snapshot<number> = {
@@ -52,10 +49,10 @@
       <span>Release</span>
     </div>
     <ul>
-      {#each shown as release (release.version)}
+      {#each releases as release, i (release.version)}
         {@const external = !release.title}
         {@const isLatest = release.version === latest.version}
-        <li>
+        <li hidden={Math.floor(i / perPage) !== pageIndex}>
           <a
             class="row"
             class:latest={isLatest}
@@ -123,7 +120,7 @@
     list-style: none;
   }
 
-  li + li {
+  li:not([hidden]) ~ li:not([hidden]) {
     border-top: 1px solid var(--hairline);
   }
 

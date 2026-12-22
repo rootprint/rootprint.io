@@ -1,5 +1,6 @@
 <script lang="ts">
   import { WebsiteBaseUrl, WebsiteName } from "$lib/config";
+  import { breadcrumbs, jsonLdScript } from "$lib/jsonld";
   import { githubUrl } from "$lib/links";
   import { latest, tagUrl } from "$lib/releases";
   import type { PageData } from "./$types";
@@ -26,6 +27,13 @@
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={release.summary} />
   <meta name="twitter:image" content={socialImage} />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html jsonLdScript(
+    breadcrumbs(
+      ["Releases", "/releases/"],
+      [title, `/releases/${release.version}/`],
+    ),
+  )}
 </svelte:head>
 
 <article class="wrap">
