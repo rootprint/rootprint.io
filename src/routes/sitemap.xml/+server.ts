@@ -6,6 +6,7 @@ import { pages } from "$lib/releases";
 const routes: (string | [route: string, lastmod: string])[] = [
   "/",
   "/cost/",
+  "/quickwit-ui/",
   "/privacy/",
   "/compare/",
   ...comparisonLinks.map(({ slug }) => `/compare/${slug}/`),

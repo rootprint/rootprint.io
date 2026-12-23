@@ -147,6 +147,7 @@
         <a href="/#architecture" class="footer-link">Architecture</a>
         <a href="/#faq" class="footer-link">FAQ</a>
         <a href="/cost/" class="footer-link">Cost calculator</a>
+        <a href="/quickwit-ui/" class="footer-link">Quickwit UI</a>
         <a href="/releases/" class="footer-link">Changelog</a>
       </div>
       <div class="footer-cell">

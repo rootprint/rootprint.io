@@ -59,7 +59,7 @@ export const shots: { label: string; src: string; alt: string }[] = [
   {
     label: "logs",
     src: "/images/hero-screenshot.webp",
-    alt: "Rootprint log explorer: field sidebar with level counts and attribute discovery, a frequency histogram, and a table of log lines from a dozen services.",
+    alt: "Rootprint log explorer: field sidebar with level counts and attribute discovery, a frequency histogram, and a table of log lines from several services.",
   },
   {
     label: "traces",
@@ -90,7 +90,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "How do I self-host it?",
-    a: `Docker Compose brings up three containers: Rootprint, Quickwit, and Postgres. The <a href="${docsUrl}/quickstart">quickstart</a> takes about five minutes and stores logs on local disk until you <a href="${docsUrl}/install/docker-compose#use-s3-for-storage">set your bucket</a>.`,
+    a: `Docker Compose brings up three containers: Rootprint, Quickwit, and Postgres. The <a href="${docsUrl}/quickstart">quickstart</a> takes about five minutes and stores logs on local disk until you <a href="${docsUrl}/install/docker-compose#use-s3-for-storage">set your bucket</a>. Already run Quickwit? <a href="/quickwit-ui/#connect">Connect Rootprint to it</a>.`,
   },
   {
     q: "What does it cost?",
